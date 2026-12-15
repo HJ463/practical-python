@@ -1,3 +1,5 @@
+import sys
+
 def portfolio_cost(filename):
     "takes filename containing portfolio detail in valid csv format to count cost"
     f = open(filename, 'r')
@@ -14,7 +16,12 @@ def portfolio_cost(filename):
     
     return cost    
 
-cost = portfolio_cost('Data/portfolio.csv')
+if len(sys.argv) == 2:
+    filename = sys.argv[1]
+else:
+    filename = 'Data/portfolio.csv'
+
+cost = portfolio_cost(filename)
 print('Total cost:', cost)
 # pcost.py
 #
