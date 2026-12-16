@@ -8,22 +8,16 @@ def portfolio_cost(filename):
     header = next(rows)
     cost = 0
     for rowno, row  in enumerate(rows, start=1):
+        record = dict(zip(header,row))
         try:
-            nshares = int(row[1])
-            price = float(row[2])
-            cost += nshares + price
+            nshares = int(record['shares'])
+            price = float(record['price'])
+            cost += nshares * price
         except ValueError:
             print(f"Row {rowno}: Couldn't convert: {row}")
     
     return cost    
 
-if len(sys.argv) == 2:
-    filename = sys.argv[1]
-else:
-    filename = 'Data/portfolio.csv'
-
-cost = portfolio_cost(filename)
-print('Total cost:', cost)
 # pcost.py
 #
 # Exercise 1.27
