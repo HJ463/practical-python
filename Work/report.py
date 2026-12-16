@@ -29,6 +29,26 @@ def read_prices(filename):
     return prices
 
 
+def total_gain_loss(portfolio,prices):
+
+    valuation = 0
+    cost = 0
+    
+    po = read_portfolio(portfolio)
+    pr = read_prices(prices)
+    
+    for i in po: 
+        cost += i['shares'] * i['price'] 
+        valuation += i['shares'] * pr[i['name']]
+
+    return round(valuation - cost,2)
+ 
+
+
+
+
+
+
 
 # report.py
 #
