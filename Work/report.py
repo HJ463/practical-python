@@ -44,7 +44,31 @@ def total_gain_loss(portfolio,prices):
     return round(valuation - cost,2)
  
 
+def make_report(portfolio,prices):
 
+    po = read_portfolio(portfolio)
+    pr = read_prices(prices)
+    
+    report = []
+
+    for i in po:
+        change = pr[i['name']] - i['price']
+        report.append( (i['name'],i['shares'],i['price'],round(change,2)) )
+
+    return report
+        
+def pritn_report(report):
+    headers = ('Name','Shares','Price','Change')
+    for h in headers:
+        print(f'{h:>10s}', end = ' ')
+    print()
+
+    for h in headers:
+        print(f'{'-'*10:>10s}', end = ' ')
+    print()
+
+    for name,shares,price,change in report:
+        print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')              
 
 
 
