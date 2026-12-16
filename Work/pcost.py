@@ -1,18 +1,19 @@
 import sys
+import csv
 
 def portfolio_cost(filename):
     "takes filename containing portfolio detail in valid csv format to count cost"
     f = open(filename, 'r')
-    next(f)
+    rows = csv.reader(f)
+    header = next(rows)
     cost = 0
-    for line in f:
-        fields = line.split(',')
+    for rowno, row  in enumerate(rows, start=1):
         try:
-            nshares = int(fields[1])
-            price = float(fields[2])
-            cost += nshares * price
+            nshares = int(row[1])
+            price = float(row[2])
+            cost += nshares + price
         except ValueError:
-            print("Couldn't parse:", line.strip())
+            print(f"Row {rowno}: Couldn't convert: {row}")
     
     return cost    
 
