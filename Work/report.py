@@ -59,16 +59,12 @@ def make_report(portfolio,prices):
         
 def pritn_report(report):
     headers = ('Name','Shares','Price','Change')
-    for h in headers:
-        print(f'{h:>10s}', end = ' ')
-    print()
+    print('%10s %10s %10s %10s' % heasers)
+    print(('-'* 10 + ' ')) * len(headers)
 
-    for h in headers:
-        print(f'{'-'*10:>10s}', end = ' ')
-    print()
-
-    for name,shares,price,change in report:
-        print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')              
+    for row in report:
+        print('%10s %10d %10.2f %10.2f' % row)
+              
 
 
 
